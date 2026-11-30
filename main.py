@@ -1,25 +1,23 @@
-from model import Model, Polygon
+from obj_reader import ObjReader
+from obj_writer import ObjWriter
 from triangulation import TriangulatedModel
-from vectors import Vector3f
 
-model = Model()
 
-model.vertices = [
-    Vector3f(0, 0, 0),
-    Vector3f(1, 0, 0),
-    Vector3f(1, 1, 0),
-    Vector3f(0, 1, 0)
-]
+def main():
+    model = ObjReader.read("cube.obj")
 
-polygon = Polygon()
-polygon.vertex_indices = [0, 1, 2, 3]
+    result = TriangulatedModel(model)
 
-model.polygons.append(polygon)
+    ObjWriter.write(result, "result.obj")
 
-result = TriangulatedModel(model)
+    print("Vertices before:", len(model.vertices))
+    print("Vertices after:", len(result.vertices))
 
-print("Before:", len(model.polygons))
-print("After:", len(result.polygons))
+    print("Polygons before:", len(model.polygons))
+    print("Polygons after:", len(result.polygons))
 
-for triangle in result.polygons:
-    print(triangle.vertex_indices)
+    print("Saved to result.obj")
+
+
+if __name__ == "__main__":
+    main()
